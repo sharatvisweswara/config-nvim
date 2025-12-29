@@ -32,6 +32,9 @@ Plug 'nvim-tree/nvim-web-devicons'
 Plug 'nvim-lualine/lualine.nvim'
 Plug 'akinsho/bufferline.nvim', { 'tag': '*' }
 
+" === Claude inline code generation ===
+Plug 'AdamAugustinsky/claude-inline.nvim'
+
 call plug#end()
 
 " -----------------------------------------------------------------------------
@@ -132,7 +135,8 @@ if exists('g:neovide')
     let g:neovide_refresh_rate = 60
     let g:neovide_cursor_animation_length = 0.13
     let g:neovide_cursor_trail_size = 0.8
-    let g:neovide_cursor_vfx_mode = "railgun"  " or "torpedo", "pixiedust", "sonicboom", "ripple", "wireframe"
+    let g:neovide_cursor_vfx_mode = "torpedo"
+        " or torpedo, pixiedust, sonicboom, ripple, wireframe
     let g:neovide_remember_window_size = v:true
 
     " Neovide padding
@@ -244,6 +248,37 @@ vnoremap <A-k> :m '<-2<CR>gv=gv
 " Better indentation in visual mode
 vnoremap < <gv
 vnoremap > >gv
+
+" Copy/Paste with Cmd-C/V for NeoVide
+if exists('g:neovide')
+    " Copy
+    nnoremap <D-c> "+y
+    vnoremap <D-c> "+y
+    inoremap <D-c> <Esc>"+yi
+
+    " Paste (with paste mode to prevent indentation issues)
+    nnoremap <D-v> :set paste<CR>"+p:set nopaste<CR>
+    inoremap <D-v> <Esc>:set paste<CR>"+p:set nopaste<CR>a
+    cnoremap <D-v> <C-r>+
+endif
+
+" Common GUI keybindings
+if exists('g:vimr') || exists('g:neovide')
+    " Cmd-S for save in all GUIs
+    nnoremap <D-s> :w<CR>
+    inoremap <D-s> <Esc>:w<CR>
+
+    " Cmd-W for close in all GUIs
+    nnoremap <D-w> :bd<CR>
+    inoremap <D-w> <Esc>:bd<CR>
+
+    " Cmd-[] for buffer nav
+    nnoremap <D-[> :bp<CR>
+    inoremap <D-[> <Esc>:bp<CR>
+    nnoremap <D-]> :bn<CR>
+    inoremap <D-]> <Esc>:bn<CR>
+
+endif
 
 " -----------------------------------------------------------------------------
 " File Type Specific Settings

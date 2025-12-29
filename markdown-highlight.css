@@ -1,0 +1,167 @@
+/* Code Syntax Highlighting - Gruvbox Dark Theme */
+
+/* Base code block styling */
+.hljs {
+    display: block;
+    overflow-x: auto;
+    padding: 1em;
+    background: #1d2021;
+    color: #ebdbb2;
+}
+
+/* Comments */
+.hljs-comment,
+.hljs-quote {
+    color: #928374;
+    font-style: italic;
+}
+
+/* Keywords and control flow */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-section,
+.hljs-link {
+    color: #fb4934;
+}
+
+/* Functions */
+.hljs-function,
+.hljs-title {
+    color: #b8bb26;
+}
+
+/* Strings and characters */
+.hljs-string,
+.hljs-title.class_,
+.hljs-title.class_.inherited__,
+.hljs-title.function_ {
+    color: #b8bb26;
+}
+
+/* Numbers */
+.hljs-number,
+.hljs-literal {
+    color: #d3869b;
+}
+
+/* Variables and attributes */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag .hljs-attr,
+.hljs-attribute {
+    color: #83a598;
+}
+
+/* Built-in types */
+.hljs-type,
+.hljs-built_in,
+.hljs-params {
+    color: #fabd2f;
+}
+
+/* Operators */
+.hljs-operator,
+.hljs-punctuation {
+    color: #ebdbb2;
+}
+
+/* Symbols and constants */
+.hljs-symbol,
+.hljs-bullet,
+.hljs-meta {
+    color: #8ec07c;
+}
+
+/* Regex patterns */
+.hljs-regexp {
+    color: #fe8019;
+}
+
+/* Selectors (CSS) */
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-selector-pseudo {
+    color: #b8bb26;
+}
+
+/* Tags (HTML/XML) */
+.hljs-tag {
+    color: #83a598;
+}
+
+.hljs-name {
+    color: #8ec07c;
+}
+
+/* Additions (diffs) */
+.hljs-addition {
+    color: #b8bb26;
+    background-color: #2d3320;
+}
+
+/* Deletions (diffs) */
+.hljs-deletion {
+    color: #fb4934;
+    background-color: #3c2323;
+}
+
+/* Emphasis */
+.hljs-emphasis {
+    font-style: italic;
+}
+
+/* Strong emphasis */
+.hljs-strong {
+    font-weight: bold;
+}
+
+/* Language-specific adjustments */
+
+/* Python */
+.language-python .hljs-decorator,
+.language-python .hljs-meta {
+    color: #fe8019;
+}
+
+/* JavaScript/TypeScript */
+.language-javascript .hljs-template-tag,
+.language-typescript .hljs-template-tag {
+    color: #d3869b;
+}
+
+/* Shell/Bash */
+.language-bash .hljs-variable,
+.language-shell .hljs-variable {
+    color: #fabd2f;
+}
+
+/* YAML */
+.language-yaml .hljs-attr {
+    color: #83a598;
+}
+
+/* JSON */
+.language-json .hljs-attr {
+    color: #83a598;
+}
+
+/* SQL */
+.language-sql .hljs-keyword {
+    color: #fb4934;
+    text-transform: uppercase;
+}
+
+/* Markdown in code blocks */
+.language-markdown .hljs-section {
+    color: #fabd2f;
+    font-weight: bold;
+}
+
+.language-markdown .hljs-code {
+    color: #8ec07c;
+}
+
+.language-markdown .hljs-link {
+    color: #83a598;
+}

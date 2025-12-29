@@ -32,6 +32,9 @@ Plug 'nvim-tree/nvim-web-devicons'
 Plug 'nvim-lualine/lualine.nvim'
 Plug 'akinsho/bufferline.nvim', { 'tag': '*' }
 
+" === GitHub Copilot ===
+Plug 'github/copilot.vim'
+
 call plug#end()
 
 " -----------------------------------------------------------------------------
@@ -274,6 +277,10 @@ if exists('g:vimr') || exists('g:neovide')
     inoremap <D-[> <Esc>:bp<CR>
     nnoremap <D-]> :bn<CR>
     inoremap <D-]> <Esc>:bn<CR>
+
+    " Cmd-Z for undo
+    nnoremap <D-z> :undo<CR>
+    inoremap <D-z> <Esc>:undo<CR>
 
 endif
 

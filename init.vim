@@ -32,9 +32,6 @@ Plug 'nvim-tree/nvim-web-devicons'
 Plug 'nvim-lualine/lualine.nvim'
 Plug 'akinsho/bufferline.nvim', { 'tag': '*' }
 
-" === Claude inline code generation ===
-Plug 'AdamAugustinsky/claude-inline.nvim'
-
 call plug#end()
 
 " -----------------------------------------------------------------------------

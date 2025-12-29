@@ -282,6 +282,14 @@ if exists('g:vimr') || exists('g:neovide')
     nnoremap <D-z> :undo<CR>
     inoremap <D-z> <Esc>:undo<CR>
 
+    " Cmd-Shift-Z for redo
+    nnoremap <D-S-z> :redo<CR>
+    inoremap <D-S-z> <Esc>:redo<CR>
+
+    " Cmd-A for select all
+    nnoremap <D-a> ggVG
+    inoremap <D-a> <Esc>ggVG
+
 endif
 
 " -----------------------------------------------------------------------------

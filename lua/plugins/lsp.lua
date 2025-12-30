@@ -5,6 +5,7 @@ return {
     {
       "williamboman/mason.nvim",
       cmd = "Mason",
+      event = { "BufReadPre", "BufNewFile" },  -- Load with files so it's ready for mason-lspconfig
       keys = {
         { "<leader>cm", "<cmd>Mason<cr>", desc = "Mason" },
       },
@@ -31,34 +32,14 @@ return {
     -- Mason-lspconfig: Bridges mason.nvim with nvim-lspconfig
     {
       "williamboman/mason-lspconfig.nvim",
-      dependencies = { "williamboman/mason.nvim" },
-      config = function()
-        require("mason-lspconfig").setup({
-          -- Install these servers automatically
-          ensure_installed = {
-            "lua_ls",  -- Lua
-            -- Add more servers as needed:
-            -- "pyright",     -- Python
-            -- "ts_server",   -- TypeScript/JavaScript
-            -- "rust_analyzer", -- Rust
-          },
-        })
-      end,
-    },
-
-    -- nvim-lspconfig: Configurations for Neovim LSP client
-    {
-      "neovim/nvim-lspconfig",
-      event = { "BufReadPre", "BufNewFile" },
       dependencies = {
-        "williamboman/mason-lspconfig.nvim",
+        "williamboman/mason.nvim",
+        "neovim/nvim-lspconfig",
       },
+      event = { "BufReadPre", "BufNewFile" },
       config = function()
-        -- Setup LSP servers installed via mason
-        local lspconfig = require("lspconfig")
-
-        -- Example: Lua LSP for Neovim config
-        lspconfig.lua_ls.setup({
+        -- Configure lua_ls before mason-lspconfig setup
+        vim.lsp.config('lua_ls', {
           settings = {
             Lua = {
               diagnostics = {
@@ -68,7 +49,19 @@ return {
           },
         })
 
-        -- Add more server setups here as you install them
+        -- Setup mason-lspconfig with auto-enable (automatically enables installed servers)
+        require("mason-lspconfig").setup({
+          ensure_installed = {
+            "lua_ls",
+            "pyright",
+            "kotlin_language_server",
+          },
+          automatic_enable = true,  -- Default, but being explicit
+        })
       end,
+    },
+    -- nvim-lspconfig: Configurations for Neovim LSP client
+    {
+      "neovim/nvim-lspconfig",
     },
 }

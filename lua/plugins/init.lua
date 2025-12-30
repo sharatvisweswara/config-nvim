@@ -23,6 +23,8 @@ require("lazy").setup({
   { import = "plugins.editor" },
   { import = "plugins.markdown" },
   { import = "plugins.lsp" },
+  { import = "plugins.completion" },
+  { import = "plugins.treesitter" },
 }, {
   -- lazy.nvim configuration options
   checker = {

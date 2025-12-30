@@ -48,7 +48,7 @@ return {
   -- ============================================================================
   {
     "nvim-telescope/telescope.nvim",
-    version = "0.1.8",
+    branch = "master", -- Use latest instead of pinned version
     dependencies = {
       "nvim-lua/plenary.nvim",
     },

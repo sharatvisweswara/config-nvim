@@ -26,6 +26,7 @@ require("lazy").setup({
   { import = "plugins.completion" },
   { import = "plugins.treesitter" },
   { import = "plugins.noice" },
+  { import = "plugins.snacks" },
 }, {
   -- lazy.nvim configuration options
   checker = {

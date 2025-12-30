@@ -8,10 +8,11 @@ local opts = { noremap = true, silent = true }
 -- General Keymaps
 -- ============================================================================
 
--- Reload config
+-- Reload config and sync plugins
 keymap("n", "<leader>r", function()
   vim.cmd("source " .. vim.fn.stdpath("config") .. "/init.lua")
-  print("Config reloaded!")
+  vim.notify("Config reloaded! Syncing plugins...", vim.log.levels.INFO)
+  vim.cmd("Lazy sync")
 end, { desc = "Reload config" })
 
 -- Fast saving

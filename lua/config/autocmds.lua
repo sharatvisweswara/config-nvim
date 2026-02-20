@@ -99,6 +99,15 @@ autocmd("FileType", {
   end,
 })
 
+-- Force-kill kotlin-language-server on exit (JVM process often ignores shutdown)
+autocmd("VimLeavePre", {
+  pattern = "*",
+  callback = function()
+    vim.fn.jobstart("pkill -f kotlin-language-server", { detach = true })
+  end,
+  desc = "Kill lingering kotlin-language-server processes on exit",
+})
+
 -- Lua
 -- Set Lua files to use 2-space indentation
 autocmd("FileType", {

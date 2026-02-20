@@ -54,9 +54,11 @@ return {
           ensure_installed = {
             "lua_ls",
             "pyright",
-            "kotlin_language_server",
           },
-          automatic_enable = true,  -- Default, but being explicit
+          -- kotlin_language_server excluded: starts automatically via automatic_enable
+          -- and the JVM process frequently survives nvim exit at 600% CPU.
+          -- Install via :Mason and start manually with :LspStart kotlin_language_server.
+          automatic_enable = true,
         })
       end,
     },

@@ -69,6 +69,24 @@ return {
   },
 
   -- ============================================================================
+  -- diffview.nvim: Git diff and merge tool
+  -- ============================================================================
+  {
+    "sindrets/diffview.nvim",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    cmd = { "DiffviewOpen", "DiffviewClose", "DiffviewToggleFiles", "DiffviewFocusFiles", "DiffviewFileHistory" },
+    keys = {
+      { "<leader>gd", "<cmd>DiffviewOpen<cr>", desc = "Diff view" },
+      { "<leader>gh", "<cmd>DiffviewFileHistory %<cr>", desc = "File history" },
+      { "<leader>gH", "<cmd>DiffviewFileHistory<cr>", desc = "Repo history" },
+      { "<leader>gc", "<cmd>DiffviewClose<cr>", desc = "Close diff view" },
+    },
+    config = function()
+      require("diffview").setup()
+    end,
+  },
+
+  -- ============================================================================
   -- GitHub Copilot
   -- ============================================================================
   {
